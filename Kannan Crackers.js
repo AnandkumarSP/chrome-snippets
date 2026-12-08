@@ -1,6 +1,10 @@
+function getItemName(ele) {
+    return ele.querySelector('h3').innerText.replace(/^\s*\d+\s*\.\s*/, '');
+}
+
 function getInputObjects(getValue = false) {
     return $$('.row:not(.d-none) .v-list-item').reduce((acc, ele) => {
-        acc[ele.querySelector('h3').innerText] = getValue ? parseInt(ele.querySelector('input').value || '0') : {
+        acc[getItemName(ele)] = getValue ? parseInt(ele.querySelector('input').value || '0') : {
             value: parseInt(ele.querySelector('input').value || '0'),
             input: ele.querySelector('input'),
             decrement: Array.from(ele.querySelectorAll('button'))[0],
@@ -24,12 +28,15 @@ function loadValues(name, merge = false) {
         }
 
         function clickButtonForTimes(button, times, itemName) {
-            getArrayForSize(times).forEach(_ => button.dispatchEvent(new MouseEvent('click')));
+            times && getArrayForSize(times).forEach(_ => button.dispatchEvent(new MouseEvent('click')));
         }
-        console.log(objs, savedValuesObj);
+        // console.log("Input DOM Objects: ", objs);
+        console.log("Loading: ", savedValuesObj);
 
         keys.forEach(k => {
+            // If not merge, reset the value to zero
             merge ? null : clickButtonForTimes(objs[k].decrement, objs[k].value, k);
+            // console.log(`Setting "${k}" to ${savedValuesObj[k]}`);
             clickButtonForTimes(objs[k].increment, savedValuesObj[k], k);
         });
     }
