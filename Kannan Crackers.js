@@ -49,3 +49,18 @@ function saveValues(name) {
 
 console.log('loadValues(name, merge), saveValues(name)');
 console.log(Object.keys(localStorage));
+
+// BREAKPOINT: xhr.js -> if (!requestData) {
+// a = JSON.parse(requestData);
+// a.productRate = "71095.00";
+// a.productOfferPrice = "56876.00";
+// a.productSalesPrice = "14219.00";
+// a.taxAmount = "853.00";
+// requestData = JSON.stringify(a);
+
+// a = JSON.parse(requestData);
+// a.productRate = "54530.00";
+// a.productOfferPrice = "43624.00";
+// a.productSalesPrice = "10906.00";
+// a.taxAmount = "654.00";
+// requestData = JSON.stringify(a);
